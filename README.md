@@ -78,58 +78,10 @@ The app installs and opens on your phone. Allow notifications when asked so budg
 
 ## Run from the command line (Windows Command Prompt)
 
-Open Command Prompt in the project folder and run these one at a time.
-
-**1. Set up Java and adb for this window** (adjust paths if Android Studio is installed elsewhere):
-```
 set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
-set PATH=%JAVA_HOME%\bin;C:\Users\<your-user>\AppData\Local\Android\Sdk\platform-tools;%PATH%
-```
-
-**2. Check the phone is connected** (it must show `device`):
-```
-adb devices
-```
-
-**3. Point Gradle to the Android SDK:**
-```
-echo sdk.dir=C:\\Users\\<your-user>\\AppData\\Local\\Android\\Sdk> local.properties
-```
-
-**4. Create the Gradle wrapper (one time only):**
-```
+set PATH=%JAVA_HOME%\bin;C:\Users\njaya\AppData\Local\Android\Sdk\platform-tools;%PATH%
 curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
 tar -xf gradle.zip
 gradle-8.7\bin\gradle wrapper --gradle-version 8.7
-```
-
-**5. Build and install on the phone:**
-```
 gradlew installDebug
-```
-
-**6. Launch the app:**
-```
 adb shell am start -n com.smartexpense.tracker/.MainActivity
-```
-
-Next time you only need steps 1, 5 and 6.
-
-## Run from the command line (macOS / Linux)
-
-```bash
-export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"   # macOS
-# export JAVA_HOME="$HOME/android-studio/jbr"                                      # Linux
-export PATH="$JAVA_HOME/bin:$HOME/Library/Android/sdk/platform-tools:$PATH"        # macOS path; Linux: $HOME/Android/Sdk/platform-tools
-
-echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties                        # Linux: $HOME/Android/Sdk
-
-curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
-unzip gradle.zip
-gradle-8.7/bin/gradle wrapper --gradle-version 8.7
-
-adb devices
-./gradlew installDebug
-adb shell am start -n com.smartexpense.tracker/.MainActivity
-```
-
