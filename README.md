@@ -76,9 +76,9 @@ The app installs and opens on your phone. Allow notifications when asked so budg
 
 ---
 
-## Run from the command line (Windows Command Prompt)
+## Run from the command line 
 
-## Run on Android phone (Windows Command Prompt)
+ ## Run on Android phone 
 
 Open Command Prompt in the project folder and run each command on its own line.
 
