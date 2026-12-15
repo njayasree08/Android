@@ -79,9 +79,15 @@ The app installs and opens on your phone. Allow notifications when asked so budg
 ## Run from the command line (Windows Command Prompt)
 
 set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
+
 set PATH=%JAVA_HOME%\bin;C:\Users\njaya\AppData\Local\Android\Sdk\platform-tools;%PATH%
+
 curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+
 tar -xf gradle.zip
+
 gradle-8.7\bin\gradle wrapper --gradle-version 8.7
+
 gradlew installDebug
+
 adb shell am start -n com.smartexpense.tracker/.MainActivity
