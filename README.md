@@ -78,16 +78,35 @@ The app installs and opens on your phone. Allow notifications when asked so budg
 
 ## Run from the command line (Windows Command Prompt)
 
+## Run on Android phone (Windows Command Prompt)
+
+Open Command Prompt in the project folder and run each command on its own line.
+
+### 1. Set up Java and adb (for the current window)
+```
 set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
-
 set PATH=%JAVA_HOME%\bin;C:\Users\njaya\AppData\Local\Android\Sdk\platform-tools;%PATH%
+```
 
+### 2. Download Gradle (one time only)
+```
 curl -L -o gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
-
 tar -xf gradle.zip
+```
 
+### 3. Create the Gradle wrapper (one time only)
+```
 gradle-8.7\bin\gradle wrapper --gradle-version 8.7
+```
 
+### 4. Build and install on the phone
+```
 gradlew installDebug
+```
 
+### 5. Launch the app
+```
 adb shell am start -n com.smartexpense.tracker/.MainActivity
+```
+
+> **Note:** Connect the phone with USB debugging on, and check `adb devices` shows `device`. Next time you only need steps 1, 4 and 5.
