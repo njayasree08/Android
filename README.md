@@ -112,5 +112,3 @@ adb shell am start -n com.smartexpense.tracker/.MainActivity
 <img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/4823f33e-9319-44d5-95b9-c9f479edf2c4" />
 
 
-
-> **Note:** Connect the phone with USB debugging on, and check `adb devices` shows `device`. Next time you only need steps 1, 4 and 5.
